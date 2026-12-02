@@ -43,19 +43,36 @@ paletawes <- wes_palette(n = 2, name = "GrandBudapest1")
 
 #Modelos preditoras numéricas: 4 modelos para cada var, resposta: nulo, invasão, conectividade e global
 
-#Teste de correlação de pearson
+#Teste de correlação de Pearson
+library(rstatix)
 
 pearson_cor_geral <- dados %>%
-  select(s_inv_prevalence, s_inv_persistence, s_inv_rich, s_inv_rel_abund, b_net_elongation, b_drainage_density, s_upland_skm, s_net_position, s_spat_btw, CVTemp, CVlogQ) %>% 
-  cor_test(method = "pearson") |> 
+  select(s_inv_prevalence,
+                 s_inv_persistence,
+                 s_inv_rich,
+                 s_inv_rel_abund,
+                 b_net_elongation,
+                 b_drainage_density,
+                 s_upland_skm,
+                 s_net_position,
+                 s_spat_btw,
+                 CVTemp,
+                 CVlogQ) %>% 
+  cor_test(method = "pearson") |>
   #rodar filter() dps
   filter(pearson_cor_geral$cor != 1)
 
+print(pearson_cor_geral)
+
 pearson_cor_inv <- dados %>%
 select(s_inv_prevalence, s_inv_persistence, s_inv_rich, s_inv_rel_abund) %>% 
-cor_test(method = "pearson") |> 
+cor_test(method = "pearson") |>
   #rodar filter() dps
   filter(pearson_cor_inv$cor != 1)
+
+  # Relação moderada entre prevalência e riqueza de invasoras
+
+View(pearson_cor_inv)
 
 pearson_cor_connect <- dados %>%
   select(b_net_elongation, b_drainage_density, s_upland_skm, s_net_position, s_spat_btw) %>% 
@@ -63,13 +80,18 @@ pearson_cor_connect <- dados %>%
   #rodar filter() dps
   filter(pearson_cor_connect$cor != 1)
 
+  # Nenhuma correlação moderada ou forte entre as variáveis de conectividade
+
+View(pearson_cor_connect)
+
 pearson_cor_amb <- dados %>%
   select(CVTemp, CVlogQ) %>% 
   cor_test(method = "pearson")
-  
+
+pearson_cor_amb
+# Correlação negativa fraca
 
 #Variabilidade temporal total da comunidade (CVc)################
-
 #Nulo
 
 library(lmerTest)
